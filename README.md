@@ -2,7 +2,7 @@
 
 A browser app that generates random color palettes and exports them as an image, a text file, or CSS variables. Built with plain HTML, CSS, and JavaScript, with no dependencies.
 
-**Live app:** https://katherine-vasquez.github.io/proyectom1_katherinevasquez/
+**Live app:** https://katherine-vasquez.github.io/color-pro-studio/
 
 ![Color Pro Studio with an eight-color palette](./screenshots/palette.png)
 
@@ -19,8 +19,8 @@ A browser app that generates random color palettes and exports them as an image,
 ## Run it locally
 
 ```bash
-git clone https://github.com/katherine-vasquez/proyectom1_katherinevasquez.git
-cd proyectom1_katherinevasquez
+git clone https://github.com/katherine-vasquez/color-pro-studio.git
+cd color-pro-studio
 ```
 
 Then open `index.html` in your browser. There is nothing to install.
