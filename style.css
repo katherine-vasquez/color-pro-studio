@@ -1,23 +1,15 @@
-/* Reset básico */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* ========================= */
-/* 🔥 CAMBIO 1: BODY AJUSTADO */
-/* ========================= */
 body {
     font-family: Arial, sans-serif;
     background: linear-gradient(135deg, #f5f7fa, #e9edf3);
     color: #1e1e1e;
      min-height: 100vh;
 }
-
-/* ========================= */
-/* 🔥 CAMBIO 2: CONTENEDOR NUEVO */
-/* ========================= */
 
    .container {
     width: 100%;
@@ -39,7 +31,6 @@ body {
     box-shadow: 0 20px 50px rgba(0,0,0,0.08);
 }
 
-/* Título */
 h1 {
     margin-bottom: 10px;
 
@@ -72,14 +63,12 @@ h1 {
     margin-bottom: 15px;
 }
 
-/* 🔥 ANIMACIÓN ENTRADA */
 .app-description {
     opacity: 0;
     transform: translateY(10px);
     animation: fadeInUp 0.8s ease forwards;
 }
 
-/* KEYFRAMES */
 @keyframes fadeInUp {
     to {
         opacity: 1;
@@ -87,8 +76,6 @@ h1 {
     }
 }
 
-
-/* Controles (select + botón) */
 .controls {
     margin-bottom: 25px;
 
@@ -115,22 +102,15 @@ button:hover {
     background: #1f2937;
 }
 
-/* ========================= */
-/* 🔥 CAMBIO 3: GRID FIJO Y ESTABLE */
-/* ========================= */
-
 #paletteContainer {
     display: grid !important;
     grid-template-columns: repeat(4, minmax(80px, 1fr)) !important;
     gap: 15px;
     width: 100% !important;
-    /* border: 3px solid green; */
+
     justify-content: center;
 }
 
-/* ========================= */
-/* BLOQUES DE COLOR */
-/* ========================= */
 #paletteContainer div {
     height: 120px;
 
@@ -149,12 +129,10 @@ button:hover {
     border-radius: 12px;
 }
 
-/* Efecto hover */
 #paletteContainer div:hover {
     transform: scale(1.05);
 }
 
-/* Toast de notificación */
 #toast {
     position: fixed;
     bottom: 20px;
@@ -170,7 +148,6 @@ button:hover {
     transition: opacity 0.3s ease;
 }
 
-/* Texto dentro de cada color */
 #paletteContainer span {
     background: rgba(0, 0, 0, 0.6);
     color: white;
@@ -235,7 +212,6 @@ button:hover {
     transform: scale(1.05);
 }
 
-
 .history-btn {
     position: absolute;
     bottom: 10px;
@@ -257,17 +233,14 @@ button:hover {
     transition: all 0.2s ease;
 }
 
-
 #historySection {
     width: 100%;
     margin-top: 20px;
 }
 
-/* CONTENEDOR RELATIVO */
 .history-card {
     position: relative;
 }
-
 
 .fav-btn {
     position: absolute;
@@ -314,13 +287,10 @@ button:hover {
     
 }
 
-/* CONTENEDOR RELATIVO */
 .history-card {
     position: relative;
 }
 
-
-/* 🔥 MOSTRAR EN HOVER */
 .history-card:hover button {
     opacity: 1;
     transform: translateY(0);
@@ -328,8 +298,8 @@ button:hover {
 
 .use-btn {
    position: absolute;
-    bottom: 8px;   /* 👈 LO BAJA */
-    left: 8px;     /* 👈 LO MANTIENE A LA IZQUIERDA */
+    bottom: 8px;
+    left: 8px;
 
     font-size: 11px;
     padding: 3px 6px;
@@ -350,27 +320,24 @@ button:hover {
     right: 8px;
 }
 
-/* 🔥 SOLO ESTOS BOTONES APARECEN EN HOVER */
 .history-card:hover .use-btn,
 .history-card:hover .delete-btn {
     opacity: 1;
     transform: translateY(0);
 }
 
-/* 🔥 FIX BOTONES HISTORIAL (IMPORTANTE) */
 .history-card button {
     width: auto !important;
     max-width: none !important;
     display: inline-block;
 }
 
-/* 🔥 CONTENEDOR BOTÓN COPIAR */
 .copy-container {
     width: 100%;
     display: flex;
     justify-content: center;
 
-    margin-top: 40px;   /* 🔥 separación con la paleta */
+    margin-top: 40px;
     margin-bottom: 20px;
 }
 
@@ -383,7 +350,7 @@ button:hover {
 }
 
 #copyPaletteBtn:hover {
-    transform: translateY(-2px); /* 🔥 solo movimiento */
+    transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(0,0,0,0.25);
 }
 
@@ -392,13 +359,9 @@ button:hover {
     box-shadow: 0 4px 10px rgba(0,0,0,0.2);
 }
 
-
-/* ========================= */
-/* 🔥 HISTORIAL VACÍO */
-/* ========================= */
 .empty-history {
     width: 100%;
-    grid-column: 1 / -1; /* 🔥 clave para centrar en grid */
+    grid-column: 1 / -1;
     text-align: center;
     font-size: 15px;
     color: #444;
@@ -410,7 +373,6 @@ button:hover {
     animation: fadeInEmpty 0.6s ease forwards;
 }
 
-/* ✨ animación suave */
 @keyframes fadeInEmpty {
     to {
         opacity: 0.7;
@@ -418,13 +380,8 @@ button:hover {
     }
 }
 
-/* ========================= */
-/* 📱 RESPONSIVE FIX MOBILE */
-/* ========================= */
-
 @media (max-width: 768px) {
 
-    /* 🔥 Evita que todo se salga de pantalla */
     body {
         overflow-x: hidden;
     }
@@ -433,7 +390,6 @@ button:hover {
         padding: 15px;
     }
 
-    /* 🔥 CONTROLES EN COLUMNA EN MÓVIL */
     .controls {
         display: flex;
         flex-direction: column;
@@ -446,7 +402,6 @@ button:hover {
         max-width: 280px;
     }
 
-    /* 🔥 PALABRA PARTIDA / TEXTO RARO */
     h1 {
         font-size: 24px;
         text-align: center;
@@ -457,12 +412,10 @@ button:hover {
         padding: 0 10px;
     }
 
-    /* 🔥 PALETA: evita overflow horizontal */
     #paletteContainer {
         grid-template-columns: repeat(2, 1fr) !important;
     }
 
-    /* 🔥 HISTORIAL MÁS LIMPIO EN MÓVIL */
     #historyContainer {
         grid-template-columns: repeat(1, 1fr);
         padding: 10px;
@@ -472,7 +425,6 @@ button:hover {
         height: 100px;
     }
 
-    /* ✅ 🔥 ESTE VA AQUÍ DENTRO */
     .history-card .use-btn,
     .history-card .delete-btn {
         opacity: 1;
@@ -524,4 +476,23 @@ button:hover {
     color: #666;
     border-top: 1px solid #eaeaea;
     background: #fff;
+}
+
+.controls {
+    align-items: center;
+}
+
+.controls select,
+.controls button {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#paletteContainer .lock-btn {
+    width: auto;
+    margin-left: 6px;
+    padding: 4px 6px;
+    border-radius: 6px;
 }

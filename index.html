@@ -1,14 +1,11 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-    <!-- Configuración básica del documento -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <!-- ✔ Parte de la consigna: Identidad de la aplicación (título visible en pestaña) -->
     <title>Color Pro Studio</title>
     
-    <!-- ✔ Separación de responsabilidades (buena práctica: estilos en CSS) -->
     <link rel="stylesheet" href="style.css">
 
 </head>
@@ -16,80 +13,58 @@
 
     <div class="container">
 
-    <!-- ✔ CONSIGNA: Uso de HTML semántico -->
-    <!-- Header representa el encabezado principal de la aplicación -->
     <header>
         <h1>Color Pro Studio</h1>
 
-        <p class="subtitle">Diseña paletas de color inteligentes para experiencias digitales modernas</p>
-
+        <p class="subtitle">Generate, adjust, and export color palettes for your designs</p>
 
         <p class="app-description">
-        Crea paletas de colores únicas, bloquea tus tonos favoritos y copia códigos en HEX o HSL. Guarda, reutiliza y descarga tus combinaciones en múltiples formatos para integrarlas fácilmente en tus proyectos.</p>
+        Create random palettes, lock the colors you like, and copy their HEX or HSL codes. Reuse recent palettes or download them as PNG, TXT, or CSS.</p>
 
     </header>   
     
-    <!-- ✔ CONSIGNA: Estructura semántica -->
-    <!-- Main contiene el contenido principal de la app -->
     <main>
 
-        <!-- ✔ CONSIGNA: Interacción del usuario -->
-        <!-- Sección de controles donde el usuario define cómo se generará la paleta -->
         <section class="controls">
 
-            <!-- ✔ CONSIGNA: Accesibilidad -->
-            <!-- Label correctamente asociado al select mediante el atributo "for" -->
-            <label for="paletteSize">Tamaño de la paleta:</label>
+            <label for="paletteSize">Palette size:</label>
 
-            <!-- ✔ CONSIGNA: Seleccionar tamaño de la paleta -->
-            <!-- Permite elegir entre 6, 8 o 9 colores -->
             <select id="paletteSize">
-                <option value="6">6 colores</option>
-                <option value="8">8 colores</option> 
-                <option value="9">9 colores</option>
+                <option value="6">6 colors</option>
+                <option value="8">8 colors</option> 
+                <option value="9">9 colors</option>
             </select>  
 
-             <!-- Selector de formato de color -->
-             <label for="colorFormat">Formato de color:</label>
+             <label for="colorFormat">Color format:</label>
 
              <select id="colorFormat">
                 <option value="hex">HEX</option>
                 <option value="hsl">HSL</option>
             </select>
 
-            <!-- ✔ CONSIGNA: Botón principal -->
-            <!-- Este botón activará la generación de la paleta desde JavaScript -->
-            <button id="generateBtn">Generar Paleta</button>
-            
+            <button id="generateBtn">Generate palette</button>
 
         </section>
 
-        <!-- ✔ CONSIGNA: Visualización de resultados -->
-        <!-- Contenedor donde JavaScript renderizará dinámicamente los colores -->
         <section id="paletteContainer"> 
-
-            <!-- Aquí se insertarán los divs de colores dinámicamente -->
 
         </section>
 
         <div class="copy-container">
-            <button id="copyPaletteBtn">Copiar paleta</button>
-            <button id="downloadImageBtn">Descargar PNG</button>
-            <button id="downloadTxtBtn">Descargar TXT</button>
-            <button id="downloadCssBtn">Descargar CSS</button>
+            <button id="copyPaletteBtn">Copy palette</button>
+            <button id="downloadImageBtn">Download PNG</button>
+            <button id="downloadTxtBtn">Download TXT</button>
+            <button id="downloadCssBtn">Download CSS</button>
         </div>
 
-        <!-- 🔥 HISTORIAL UI -->
     <div id="historySection">
-        <h3>Historial</h3>
+        <h3>History</h3>
         <div id="historyContainer"></div>
     </div>
         
     </main>
 
     </div>
-    <!-- ✔ CONEXIÓN CON JAVASCRIPT -->
-    <!-- Permite que la lógica haga funcionar la aplicación -->
 
      <div id="toast"></div>  
 
@@ -97,8 +72,8 @@
 
   <footer class="footer">
     <p>🎨 Color Pro Studio</p>
-    <p>Diseñado y desarrollado por Katherine Vasquez</p>
-    <p>© 2026 Todos los derechos reservados</p>
+    <p>Designed and built by Katherine Vasquez</p>
+    <p>© 2026 All rights reserved</p>
 </footer>
 
 </body>

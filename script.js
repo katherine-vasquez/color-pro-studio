@@ -1,5 +1,5 @@
 // =======================
-// ELEMENTOS DEL DOM
+// DOM ELEMENTS
 // =======================
 const generateBtn = document.getElementById("generateBtn");
 const paletteSize = document.getElementById("paletteSize");
@@ -16,9 +16,9 @@ colorFormat.value = localStorage.getItem("format") || "hex";
 let currentPalette = [];
 
 // =======================
-// GENERAR COLOR HSL
+// GENERATE HSL COLOR
 // =======================
-function generarColorHSL() {
+function generateHslColor() {
     const h = Math.floor(Math.random() * 360);
     const s = Math.floor(Math.random() * 100);
     const l = Math.floor(Math.random() * 100);
@@ -66,11 +66,11 @@ function hslToHex(hsl) {
 }
 
 // =======================
-// CREAR BLOQUE DE COLOR
+// CREATE COLOR BLOCK
 // =======================
-function crearColorDiv(colorObj, formato) {
+function createColorDiv(colorObj, format) {
 
-    const color = formato === "hsl" ? colorObj.hsl : colorObj.hex;
+    const color = format === "hsl" ? colorObj.hsl : colorObj.hex;
 
     const colorDiv = document.createElement("div");
     colorDiv.style.backgroundColor = colorObj.hex;
@@ -91,7 +91,7 @@ function crearColorDiv(colorObj, formato) {
     const label = document.createElement("span");
     label.classList.add("color-label");
 
-    // guardamos datos base
+    // store both formats
     label.dataset.hex = colorObj.hex;
     label.dataset.hsl = colorObj.hsl;
 
@@ -103,7 +103,7 @@ function crearColorDiv(colorObj, formato) {
 
     colorDiv.addEventListener("click", function () {
         navigator.clipboard.writeText(color);
-        mostrarToast("Copiado: " + color);
+        showToast("Copied: " + color);
     });
 
     return colorDiv;
@@ -112,8 +112,8 @@ function crearColorDiv(colorObj, formato) {
 // =======================
 // TOAST
 // =======================
-function mostrarToast(mensaje) {
-    toast.textContent = mensaje;
+function showToast(message) {
+    toast.textContent = message;
     toast.style.opacity = "1";
 
     setTimeout(() => {
@@ -122,87 +122,83 @@ function mostrarToast(mensaje) {
 }
 
 // =======================
-// GENERAR PALETA
+// GENERATE PALETTE
 // =======================
 generateBtn.addEventListener("click", function () {
 
-    console.log("🟢 Botón generar presionado");
+    const size = paletteSize.value;
+    const format = colorFormat.value;
 
-    const cantidad = paletteSize.value;
-    const formato = colorFormat.value;
+    const newPalette = [];
 
-    const nuevaPaleta = [];
+for (let i = 0; i < size; i++) {
 
-for (let i = 0; i < cantidad; i++) {
-
-    // 🔒 si existe y está bloqueado → se conserva
+    // keep locked colors
     if (currentPalette[i] && currentPalette[i].locked) {
-        nuevaPaleta[i] = currentPalette[i];
+        newPalette[i] = currentPalette[i];
         continue;
     }
 
-    const hsl = generarColorHSL();
+    const hsl = generateHslColor();
     const hex = hslToHex(hsl);
 
-   nuevaPaleta[i] = nuevaPaleta[i] || {
+   newPalette[i] = newPalette[i] || {
     hex: hex,
     hsl: hsl,
     locked: false
     };
 }
 
- console.log("🎨 Nueva paleta:", nuevaPaleta);
+currentPalette = newPalette;
 
-currentPalette = nuevaPaleta;
-
-    renderPalette(formato);
-    guardarEnHistorial();
-    guardarPaleta();
+    renderPalette(format);
+    addToHistory();
+    savePalette();
 });
 
 // =======================
-// RENDER PALETA
+// RENDER PALETTE
 // =======================
-function renderPalette(formato) {
+function renderPalette(format) {
 
     paletteContainer.innerHTML = "";
 
     currentPalette.forEach(colorObj => {
-        const colorDiv = crearColorDiv(colorObj, formato);
+        const colorDiv = createColorDiv(colorObj, format);
         paletteContainer.appendChild(colorDiv);
     });
 }
 
 // =======================
-// COPIAR PALETA COMPLETA
+// COPY FULL PALETTE
 // =======================
 copyPaletteBtn.addEventListener("click", () => {
 
     if (!currentPalette.length) {
-        mostrarToast("No hay paleta para copiar");
+        showToast("Generate a palette first");
         return;
     }
 
-    const formato = colorFormat.value;
+    const format = colorFormat.value;
 
-    const colores = currentPalette.map(colorObj => {
-        return formato === "hsl" ? colorObj.hsl : colorObj.hex;
+    const colors = currentPalette.map(colorObj => {
+        return format === "hsl" ? colorObj.hsl : colorObj.hex;
     });
 
-    const texto = colores.join(", ");
+    const text = colors.join(", ");
 
-    navigator.clipboard.writeText(texto);
+    navigator.clipboard.writeText(text);
 
-    mostrarToast("Paleta copiada 🎨");
+    showToast("Palette copied 🎨");
 });
 
 // =======================
-// DESCARGAR COMO IMAGEN
+// DOWNLOAD AS IMAGE
 // =======================
 downloadImageBtn.addEventListener("click", () => {
 
     if (!currentPalette.length) {
-        mostrarToast("No hay paleta para descargar");
+        showToast("Generate a palette first");
         return;
     }
 
@@ -225,10 +221,10 @@ downloadImageBtn.addEventListener("click", () => {
         ctx.font = "bold 16px Arial";
         ctx.textAlign = "center";
 
-        const formato = colorFormat.value === "hsl" ? colorObj.hsl : colorObj.hex;
+        const format = colorFormat.value === "hsl" ? colorObj.hsl : colorObj.hex;
 
         ctx.fillText(
-            formato,
+            format,
             i * blockWidth + blockWidth / 2,
             height - 20
         );
@@ -243,42 +239,42 @@ downloadImageBtn.addEventListener("click", () => {
     link.href = canvas.toDataURL();
     link.click();
 
-    mostrarToast("Imagen descargada");
+    showToast("Image downloaded");
 });
 
 // =======================
-// DESCARGAR COMO TXT
+// DOWNLOAD AS TXT
 // =======================
 downloadTxtBtn.addEventListener("click", () => {
 
     if (!currentPalette.length) {
-        mostrarToast("No hay paleta para descargar");
+        showToast("Generate a palette first");
         return;
     }
 
-    const formato = colorFormat.value;
+    const format = colorFormat.value;
 
-    const contenido = currentPalette.map(colorObj => {
-        return formato === "hsl" ? colorObj.hsl : colorObj.hex;
+    const content = currentPalette.map(colorObj => {
+        return format === "hsl" ? colorObj.hsl : colorObj.hex;
     }).join("\n");
 
-    const blob = new Blob([contenido], { type: "text/plain" });
+    const blob = new Blob([content], { type: "text/plain" });
 
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
     link.download = "palette.txt";
     link.click();
 
-    mostrarToast("Archivo TXT descargado");
+    showToast("TXT file downloaded");
 });
 
 // =======================
-// DESCARGAR COMO CSS
+// DOWNLOAD AS CSS
 // =======================
 downloadCssBtn.addEventListener("click", () => {
 
     if (!currentPalette.length) {
-        mostrarToast("No hay paleta para descargar");
+        showToast("Generate a palette first");
         return;
     }
 
@@ -297,37 +293,26 @@ downloadCssBtn.addEventListener("click", () => {
     link.download = "palette.css";
     link.click();
 
-    mostrarToast("Archivo CSS descargado");
+    showToast("CSS file downloaded");
 });
-
-// 🔥 FUNCIÓN PARA APLICAR PALETA DESDE HISTORIAL
-function applyPalette(colors) {
-    const boxes = document.querySelectorAll("#paletteContainer div");
-
-    colors.forEach((color, i) => {
-        if (boxes[i]) {
-            boxes[i].style.backgroundColor = color;
-        }
-    });
-}
 
 function renderHistory() {
     const historyContainer = document.getElementById("historyContainer");
 
 let history = JSON.parse(localStorage.getItem("paletteHistory")) || [];
 
-// 🧠 LIMPIEZA DE PALLETAS ROTAS
+// skip invalid entries
     history = history.filter(p =>
         p && p.colors && p.colors.length
     );
 
     historyContainer.innerHTML = "";
 
-    // 🔥 MENSAJE SI NO HAY HISTORIAL
+    // empty state
 if (history.length === 0) {
     historyContainer.innerHTML = `
         <div class="empty-history">
-            🎨 Aún no hay paletas generadas
+            🎨 No palettes yet
         </div>
     `;
     return;
@@ -338,7 +323,7 @@ if (history.length === 0) {
         const card = document.createElement("div");
         card.classList.add("history-card");
 
-        // botón favorito
+        // favorite button
         
         const favBtn = document.createElement("button");
         favBtn.classList.add("fav-btn");
@@ -356,7 +341,7 @@ if (history.length === 0) {
             renderHistory();
         });
 
-        // botón eliminar
+        // delete button
         const deleteBtn = document.createElement("button");
         deleteBtn.classList.add("delete-btn");
         deleteBtn.innerText = "🗑️";
@@ -375,7 +360,7 @@ if (history.length === 0) {
 
 
 
-        // colores de la paleta
+        // palette colors
         (palette.colors || []).forEach(color => {
             const colorDiv = document.createElement("div");
             colorDiv.classList.add("history-color");
@@ -383,10 +368,10 @@ if (history.length === 0) {
             card.appendChild(colorDiv);
         });
 
-// 🎯 botón usar paleta (posición final: abajo izquierda)
+// use button
 const useBtn = document.createElement("button");
 useBtn.classList.add("use-btn");
-useBtn.innerText = "Usar";
+useBtn.innerText = "Use";
 
 useBtn.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -395,7 +380,7 @@ useBtn.addEventListener("click", (e) => {
     renderPalette(colorFormat.value);
 });
 
-        // agregar elementos a la card
+        // add the buttons to the card
 
         card.appendChild(useBtn);
         card.appendChild(favBtn);
@@ -411,7 +396,7 @@ useBtn.addEventListener("click", (e) => {
 }
 
 // =======================
-// CAMBIO DE FORMATO
+// FORMAT CHANGE
 // =======================
 colorFormat.addEventListener("change", function () {
     renderPalette(colorFormat.value);
@@ -422,18 +407,18 @@ colorFormat.addEventListener("change", function () {
 // LOCALSTORAGE
 // =======================
 
-function guardarEnHistorial() {
+function addToHistory() {
 
     let history = JSON.parse(localStorage.getItem("paletteHistory")) || [];
 
-    const nuevaPaleta = {
+    const newPalette = {
         colors: JSON.parse(JSON.stringify(currentPalette)),
         favorite: false
     };
 
-    history.unshift(nuevaPaleta);
+    history.unshift(newPalette);
 
-    // 🔥 LIMITE DE 8
+    // keep the last 8
     history = history.slice(0, 8);
 
     localStorage.setItem("paletteHistory", JSON.stringify(history));
@@ -441,7 +426,7 @@ function guardarEnHistorial() {
     renderHistory();
 }
 
-function cargarPaleta() {
+function loadPalette() {
     const data = localStorage.getItem("palette");
 
     if (data) {
@@ -452,15 +437,11 @@ function cargarPaleta() {
     }
 }
 
-function saveHistory(history) {
-    localStorage.setItem("paletteHistory", JSON.stringify(history));
-}
-
-// ejecutar al iniciar la app
-cargarPaleta();
+// run on startup
+loadPalette();
 
 renderHistory();
 
-function guardarPaleta() {
+function savePalette() {
     localStorage.setItem("palette", JSON.stringify(currentPalette));
 }
